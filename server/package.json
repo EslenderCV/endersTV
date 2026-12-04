@@ -1,0 +1,32 @@
+{
+  "name": "enderstv-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Local backend orchestrator, metadata aggregator, mpv IPC bridge, and WebSocket remote hub for endersTV.",
+  "main": "dist/index.js",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test src/__tests__/smoke.test.ts"
+  },
+  "dependencies": {
+    "@fastify/cors": "^11.4.3",
+    "@fastify/static": "^11.0.0",
+    "better-sqlite3": "^13.2.0",
+    "dotenv": "^18.0.10",
+    "fast-xml-parser": "^5.12.1",
+    "fastify": "^5.12.8",
+    "webtorrent": "^3.0.21",
+    "ws": "^8.23.1"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/node": "^26.6.6",
+    "@types/ws": "^8.18.2",
+    "tsx": "^4.23.15",
+    "typescript": "~7.0.2"
+  }
+}

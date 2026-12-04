@@ -1,0 +1,47 @@
+#!/bin/sh
+# Openbox autostart template for endersTV TV Box (~/.config/openbox/autostart)
+
+# Disable X11 screen blanking and DPMS power-saving sleep
+xset s off
+xset s noblank
+xset -dpms
+
+# Hide idle mouse cursor after 2 seconds
+if command -v unclutter >/dev/null 2>&1; then
+  unclutter -idle 2 -root &
+fi
+
+# Ensure dedicated Chromium kiosk profile directories exist
+mkdir -p "$HOME/.config/tv-profiles/enderstv" \
+         "$HOME/.config/tv-profiles/youtube" \
+         "$HOME/.config/tv-profiles/spotify"
+
+# Wait for the local endersTV backend orchestrator before launching Chromium kiosk
+READY=0
+for _ in $(seq 1 30); do
+  if curl -fsS http://127.0.0.1:3000/api/health >/dev/null 2>&1; then
+    READY=1
+    break
+  fi
+  sleep 1
+done
+
+CHROMIUM_BIN="chromium"
+if ! command -v "$CHROMIUM_BIN" >/dev/null 2>&1; then
+  if command -v chromium-browser >/dev/null 2>&1; then
+    CHROMIUM_BIN="chromium-browser"
+  elif command -v google-chrome >/dev/null 2>&1; then
+    CHROMIUM_BIN="google-chrome"
+  fi
+fi
+
+if [ "$READY" -eq 1 ]; then
+  "$CHROMIUM_BIN" \
+    --kiosk \
+    --noerrdialogs \
+    --disable-infobars \
+    --disable-session-crashed-bubble \
+    --autoplay-policy=no-user-gesture-required \
+    --user-data-dir="$HOME/.config/tv-profiles/enderstv" \
+    http://localhost:3000 &
+fi

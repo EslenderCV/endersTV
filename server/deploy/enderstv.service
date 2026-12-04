@@ -1,0 +1,24 @@
+[Unit]
+Description=endersTV Local Orchestrator & API Server
+After=network-online.target graphical.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=tv
+Group=tv
+WorkingDirectory=/opt/enderstv/server
+Environment=NODE_ENV=production
+Environment=DISPLAY=:0
+Environment=XAUTHORITY=/home/tv/.Xauthority
+EnvironmentFile=/opt/enderstv/server/.env
+ExecStart=/usr/bin/node /opt/enderstv/server/dist/index.js
+Restart=always
+RestartSec=3
+StandardOutput=journal
+StandardError=journal
+NoNewPrivileges=true
+LimitNOFILE=65536
+
+[Install]
+WantedBy=graphical.target
